@@ -1,0 +1,31 @@
+[build]
+  command = "npm run deploy"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NITRO_PRESET = "netlify"
+
+[functions]
+  directory = ".netlify/functions-internal"
+  node_bundler = "esbuild"
+  # 增加内存限制和超时时间
+  [functions."server"]
+    included_files = ["drizzle/**/*"]
+    external_node_modules = []
+    node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/server"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[template.environment]
+  DATABASE_URL = "Neon数据库连接字符串，格式如：postgresql://username:password@host:port/database?sslmode=require"
+  JWT_SECRET = "JWT令牌签名密钥，建议使用强随机字符串"
+  REDIS_URL = "Redis缓存服务（可选，用于提升性能）"

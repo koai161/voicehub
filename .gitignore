@@ -1,0 +1,36 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+docs
+
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Backups
+backups/
+*.backup
+
+# Misc
+.DS_Store
+.fleet
+.idea
+.kiro
+.cursor
+.vercel
+.vscode
+.trae
+.qoder
+package-lock.json
+
+# Local env files
+.env
+.env.*
+!.env.example
